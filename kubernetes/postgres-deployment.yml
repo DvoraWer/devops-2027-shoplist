@@ -20,7 +20,9 @@ spec:
           image: postgres:15-alpine               # same image as in Compose: version 15, alpine
           envFrom:
             - secretRef:
-                name: postgres-secret          # name of the Secret (postgres-secret.yml)
+                name: ____          # name of the Secret (postgres-secret.yml)
+            - configMapRef:
+                name: ____          # name of the ConfigMap (postgres-configmap.yml)
           ports:
             - containerPort: 5432   # postgres port
           readinessProbe:

@@ -1,19 +1,15 @@
-# .github/workflows/ci.yml - ShopList CI
-#
-# On every push to main:
-#   1. test   - syntax checks and helm lint
-#   2. build  - three images in parallel (matrix), pushed to ghcr.io
-#               with two tags: the short commit id, and latest
+
 
 name: ShopList CI
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: read      # read the code
-  packages: write     # push images to ghcr.io
+  contents: read   
+  packages: write     
 
 jobs:
   test:
@@ -35,11 +31,11 @@ jobs:
         run: helm lint helm/shoplist
 
   build:
-    needs: test                                 # only after test passed
+    needs: test                          
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        service: [backend, stats, frontend]     # three copies of this job, in parallel
+        service: [backend, stats, frontend]   
     steps:
       - name: Get the code
         uses: actions/checkout@v6
@@ -67,3 +63,6 @@ jobs:
           IMAGE="ghcr.io/$OWNER/shoplist-${{ matrix.service }}"
           docker push "$IMAGE:$TAG"
           docker push "$IMAGE:latest"
+
+      - name: Summary
+        run: echo "Pushed ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" >> "$GITHUB_STEP_SUMMARY"

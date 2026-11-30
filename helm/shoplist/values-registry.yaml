@@ -1,0 +1,18 @@
+
+
+imagePullPolicy: IfNotPresent  
+
+backend:
+  image:
+    repository: ghcr.io/dvorawer/shoplist-backend
+    tag: latest         
+
+stats:
+  image:
+    repository: ghcr.io/dvorawer/shoplist-stats
+    tag: latest
+
+frontend:
+  image:
+    repository: ghcr.io/dvorawer/shoplist-frontend
+    tag: latest

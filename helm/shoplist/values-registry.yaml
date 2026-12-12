@@ -5,14 +5,14 @@ imagePullPolicy: IfNotPresent
 backend:
   image:
     repository: ghcr.io/dvorawer/shoplist-backend
-    tag: "b115868"
+    tag: "3c83e4d"
 
 stats:
   image:
     repository: ghcr.io/dvorawer/shoplist-stats
-    tag: "b115868"
+    tag: "3c83e4d"
 
 frontend:
   image:
     repository: ghcr.io/dvorawer/shoplist-frontend
-    tag: "b115868"
+    tag: "3c83e4d"
